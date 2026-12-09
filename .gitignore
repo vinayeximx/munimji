@@ -1,0 +1,5 @@
+# your own data: limits, plans, orders, journal and downloaded cache stay on this PC
+trader/
+__pycache__/
+*.pyc
+.claude/settings.local.json

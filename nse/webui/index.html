@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hi-Latn" data-theme="raat" data-view="full" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2e">
+<title>Munimji · P&amp;L board</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tape" aria-label="Live bhav patti">
+  <div class="tape-track" id="tape"><span class="tk">Bhav aa raha hai…</span></div>
+</div>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <span class="logo">
+        <!-- Munimji's spectacles: he looks at both sides, red lens = nuksan, green lens = munafa -->
+        <svg class="mark" viewBox="0 0 48 26" aria-hidden="true">
+          <path class="mk-frame" d="M3.6 11.2 1.2 7.8M44.4 11.2 46.8 7.8M20.8 12.4q3.2-3.4 6.4 0"/>
+          <circle class="mk-l" cx="12.2" cy="15" r="8.6"/>
+          <circle class="mk-g" cx="35.8" cy="15" r="8.6"/>
+          <path class="mk-sign" d="M8.2 15h8M31.8 15h8M35.8 11v8"/>
+        </svg>MUNIMJI</span>
+      <span class="mkt" id="mkt"><i></i><b id="mkt-text">…</b></span>
+    </div>
+    <div class="ask">
+      <div class="combo">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Share dhundho: LIC, SBI, Reliance…"
+               role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" aria-label="Share dhundho">
+        <ul id="opts" role="listbox" hidden></ul>
+      </div>
+      <label class="amt"><span>₹</span><input id="amount" type="number" min="100" step="1000" value="10000" inputmode="numeric" aria-label="Kitna lagana hai"></label>
+      <button id="bell" class="bell" type="button" aria-pressed="false" title="Zaroori alert par awaaz aur notification">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span>Alert</span>
+      </button>
+      <div class="looks-wrap">
+        <button id="looks-btn" class="bell" type="button" aria-expanded="false" aria-controls="looks" title="Rang-roop aur dikhawat badlo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+          <span>Theme</span>
+        </button>
+        <div id="looks" class="looks" role="dialog" aria-label="Theme aur dikhawat" hidden>
+          <div class="looks-head"><b>Rang-roop</b><button type="button" data-close-looks aria-label="Band karo">✕</button></div>
+          <div id="looks-themes" class="th-list"></div>
+          <div class="seg-row"><span>Dikhawat</span>
+            <div class="seg" data-pref="view"><button type="button" data-v="full">Poora</button><button type="button" data-v="compact">Chhota</button></div></div>
+          <div class="seg-row"><span>Akshar</span>
+            <div class="seg" data-pref="size"><button type="button" data-v="normal">Aam</button><button type="button" data-v="big">Bada</button></div></div>
+          <p class="looks-note">Pasand isi browser me yaad rahegi. Hisaab har theme me ek jaisa hai.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="alerts" class="alerts" aria-live="assertive"></div>
+
+<main>
+  <p id="mood" class="mood" hidden></p>
+
+  <section id="mine" class="mine" hidden aria-live="polite"></section>
+
+  <section class="board" aria-labelledby="top-h">
+    <div class="board-head">
+      <div>
+        <h1 id="top-h">Top 5 abhi</h1>
+        <p class="sub" id="top-sub">₹10,000 lagao toh: kitna kamaoge, kitna gawaoge</p>
+      </div>
+      <div class="upd"><span id="upd">Radar ban raha hai…</span> <button id="refresh" class="link" type="button">Refresh</button></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-loss"></i>Stop lage toh nuksan</span>
+      <span><i class="lg-avg"></i>Pichhle mauko ka ausat</span>
+      <span><i class="lg-gain"></i>Target lage toh munafa</span>
+    </div>
+    <ol id="rows" class="rows">
+      <li class="wait">500 share jaanche ja rahe hain: 5 saal ka record, aaj ki chaal, NSE ki khabrein. Lagbhag 30 second.</li>
+    </ol>
+  </section>
+
+  <p class="fine">Sab rakam charges aur thoda slippage kaat kar. Ye pichhle data par bana hisaab hai, guarantee nahi. Top 5 lagbhag 450 share me se sabse upar wale hain, isliye inke purane aankde asli se thode achhe dikh sakte hain. Bhav gap kare to nuksan stop se zyada ho sakta hai. Har trade me stop zaroori. Investment advice nahi.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
